@@ -368,3 +368,23 @@ Use responsibly and ethically.
 
 **Remember**: This is a DETECTION tool, not an ATTACK tool. 
 Use it to protect systems, not to compromise them.
+
+## Deployment and hardware notes
+
+Bluetooth visibility depends on the host operating system, adapter chipset, driver support, permissions, and whether the process can access the radio. A web UI does not grant remote browsers access to their own Bluetooth hardware; collection happens on the machine running the app. Confirm the supported adapter and platform before interpreting an empty scan as a clean environment.
+
+The repository includes a demo mode and optional Snowflake integration. Use a dedicated least-privilege database role, keep credentials in environment variables or a local secrets manager, and never commit real device inventories or credentials.
+
+## Detection limitations and privacy
+
+Treat alerts as indicators for investigation, not proof that a named Bluetooth attack occurred. Detection coverage depends on observable protocol events and compatible capture hardware. Do not monitor devices or collect identifiers without a legitimate purpose and appropriate consent. Redact device addresses and other identifiers before sharing logs.
+
+## Contributing
+
+Include OS, adapter model, driver/firmware version, sanitized capture or logs, and a reproducible test case. Avoid uploading packet captures containing third-party identifiers or private communications.
+
+## Project discovery
+
+Suggested GitHub topics: bluetooth-security, blue-team, bluetooth-le, threat-detection, streamlit, python
+
+For issues, include a minimal reproduction, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
